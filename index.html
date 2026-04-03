@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Simulation — Classroom Procedure Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#06090f; --panel:#0c1220; --border:#1a2840;
+  --accent:#4fc3f7; --accent2:#69f0ae; --accent3:#ff7043; --accent4:#ce93d8;
+  --text:#e8f0fe; --dim:#607d9e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:var(--bg); color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  line-height:1.65; padding:40px 0;
+}
+.page { max-width:900px; margin:0 auto; padding:0 28px; }
+
+h1 {
+  font-family:'Syne',sans-serif; font-size:2rem; font-weight:800;
+  color:#fff; margin-bottom:6px;
+}
+h1 span { color:var(--accent); }
+.subtitle {
+  font-family:'JetBrains Mono',monospace; font-size:.75rem;
+  color:var(--dim); margin-bottom:40px; letter-spacing:1px;
+}
+
+/* SECTION */
+.section { margin-bottom:40px; }
+.section-header {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:18px; padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.step-num {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:1rem; font-weight:800;
+  color:#000;
+}
+.sn-blue   { background:var(--accent); }
+.sn-green  { background:var(--accent2); }
+.sn-orange { background:var(--accent3); }
+.sn-purple { background:var(--accent4); }
+.sn-teal   { background:#4db6ac; }
+
+.section-title { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; }
+.section-sub   { font-size:.8rem; color:var(--dim); margin-top:2px; }
+
+/* CARDS */
+.card {
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:10px; padding:18px 20px; margin-bottom:12px;
+}
+.card-title {
+  font-family:'JetBrains Mono',monospace; font-size:.7rem;
+  color:var(--accent); letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:10px; display:flex; align-items:center; gap:6px;
+}
+.card-title::before {
+  content:''; width:3px; height:9px; background:var(--accent);
+  border-radius:2px; flex-shrink:0;
+}
+.card p  { font-size:.9rem; color:var(--text); margin-bottom:8px; }
+.card p:last-child { margin-bottom:0; }
+.card ul { padding-left:18px; }
+.card li { font-size:.88rem; color:var(--text); margin-bottom:5px; }
+.card li strong { color:var(--accent2); }
+
+/* HIGHLIGHT BOX */
+.highlight {
+  border-left:3px solid var(--accent2); background:rgba(105,240,174,.06);
+  border-radius:0 8px 8px 0; padding:12px 16px; margin:10px 0;
+  font-size:.88rem;
+}
+.highlight.orange { border-color:var(--accent3); background:rgba(255,112,67,.06); }
+.highlight.blue   { border-color:var(--accent);  background:rgba(79,195,247,.06);  }
+.highlight.purple { border-color:var(--accent4); background:rgba(206,147,216,.06);}
+
+/* TABLE */
+.param-table { width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px; }
+.param-table th {
+  font-family:'JetBrains Mono',monospace; font-size:.65rem; letter-spacing:1px;
+  color:var(--dim); padding:8px 10px; text-align:left;
+  border-bottom:1px solid var(--border); font-weight:400;
+}
+.param-table td { padding:9px 10px; border-bottom:1px solid rgba(26,40,64,.6); vertical-align:top; }
+.param-table td:first-child { font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:.8rem; }
+.param-table td:nth-child(2) { color:var(--accent2); font-family:'JetBrains Mono',monospace; font-size:.82rem; }
+.param-table td:last-child { color:var(--dim); font-size:.83rem; }
+
+/* PHASE GRID */
+.phase-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+.phase-card {
+  background:rgba(0,0,0,.3); border:1px solid var(--border); border-radius:8px; padding:14px;
+}
+.phase-card .ph-name {
+  font-family:'Syne',sans-serif; font-weight:700; font-size:.95rem; margin-bottom:5px;
+}
+.phase-card .ph-params { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--dim); margin-bottom:6px; }
+.phase-card .ph-desc { font-size:.82rem; color:var(--text); line-height:1.55; }
+.ph-gas    .ph-name { color:#ff7043; }
+.ph-liquid .ph-name { color:#4fc3f7; }
+.ph-solid  .ph-name { color:#81c784; }
+.ph-scrit  .ph-name { color:#ce93d8; }
+
+/* Q&A BLOCK */
+.qa { margin-bottom:10px; }
+.q {
+  font-weight:600; color:var(--accent3); font-size:.88rem;
+  display:flex; gap:8px; align-items:flex-start;
+}
+.q::before { content:'Q:'; font-family:'JetBrains Mono',monospace; flex-shrink:0; }
+.a {
+  font-size:.87rem; color:var(--text); margin-top:4px;
+  padding-left:22px; line-height:1.6;
+}
+.a::before { content:'A: '; color:var(--accent2); font-family:'JetBrains Mono',monospace; }
+
+/* EQUATION DISPLAY */
+.eq {
+  font-family:'JetBrains Mono',monospace;
+  background:rgba(0,0,0,.4); border:1px solid rgba(79,195,247,.2);
+  border-radius:6px; padding:10px 14px; font-size:.8rem;
+  color:var(--accent2); margin:8px 0; line-height:2;
+}
+
+/* TIMELINE */
+.timeline { position:relative; padding-left:30px; }
+.timeline::before {
+  content:''; position:absolute; left:8px; top:0; bottom:0;
+  width:1px; background:var(--border);
+}
+.tl-item { position:relative; margin-bottom:16px; }
+.tl-dot {
+  position:absolute; left:-26px; top:4px;
+  width:10px; height:10px; border-radius:50%; background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+}
+.tl-time {
+  font-family:'JetBrains Mono',monospace; font-size:.68rem;
+  color:var(--dim); margin-bottom:3px;
+}
+.tl-content { font-size:.87rem; }
+.tl-action  { font-weight:600; color:var(--text); }
+.tl-note    { color:var(--dim); font-size:.82rem; margin-top:2px; }
+
+footer {
+  text-align:center; margin-top:50px; padding-top:20px;
+  border-top:1px solid var(--border); font-family:'JetBrains Mono',monospace;
+  font-size:.65rem; color:var(--dim); line-height:2;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Liquid <span>Argon</span> MD Simulation</h1>
+<p class="subtitle">CLASSROOM PROCEDURE GUIDE · IIT JODHPUR · COMPUTATIONAL CHEMISTRY · Grazioli et al. J. Chem. Educ. 2023</p>
+
+<!-- ══ SECTION 1: QUICK START ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-blue">1</div>
+    <div>
+      <div class="section-title">Opening the Simulation (2 min)</div>
+      <div class="section-sub">Get the animation running before students arrive</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Pre-class Setup</div>
+    <ul>
+      <li>Open <strong>liquid_argon_MD_simulation.html</strong> in Chrome or Firefox (not Internet Explorer/Edge Legacy)</li>
+      <li>The simulation <strong>auto-starts</strong> — you should see coloured spheres moving immediately</li>
+      <li>If particles aren't moving: click <strong>▶ Resume</strong> button on the left panel</li>
+      <li>Connect laptop to projector <em>before</em> opening the file so canvas sizes correctly</li>
+      <li>Recommended browser zoom: <strong>100%</strong> (Ctrl+0 to reset)</li>
+    </ul>
+  </div>
+
+  <div class="highlight blue">
+    💡 <strong>Default state loads Liquid Argon:</strong> T* = 1.0, ρ* = 0.70, N = 100 particles. This is the most visually interesting starting point — particles move fluidly with clear clustering behaviour.
+  </div>
+</div>
+
+<!-- ══ SECTION 2: INTERFACE MAP ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-green">2</div>
+    <div>
+      <div class="section-title">Reading the Interface (5 min)</div>
+      <div class="section-sub">Walk students through every panel before touching any controls</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Left Panel — Controls</div>
+    <ul>
+      <li><strong>T* (Temperature):</strong> Reduced temperature. T*=1.0 ≈ 120 K for real Argon</li>
+      <li><strong>ρ* (Density):</strong> Number of particles per unit area. Higher = more crowded box</li>
+      <li><strong>N (Particle count):</strong> Increases accuracy but slows the simulation</li>
+      <li><strong>Thermostat:</strong> Controls temperature. "Off (NVE)" = constant energy; set to a value = constant temperature</li>
+      <li><strong>Steps/Frame:</strong> Simulation speed. Higher = faster but less smooth</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Centre Canvas — The Simulation Box</div>
+    <ul>
+      <li><strong>Coloured spheres = Argon atoms</strong> (σ = 3.40 Å in real units)</li>
+      <li><strong>Blue/cyan atoms:</strong> Moving slowly (cold, low kinetic energy)</li>
+      <li><strong>Orange/red atoms:</strong> Moving fast (hot, high kinetic energy)</li>
+      <li><strong>Top-left counter:</strong> Current time step and simulation time in τ units</li>
+      <li><strong>Box edges:</strong> Periodic — atoms leaving one side appear on the opposite side</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Right Panel — Live Data</div>
+    <ul>
+      <li><strong>KE/N:</strong> Average kinetic energy per particle (½mv²)</li>
+      <li><strong>PE/N:</strong> Average potential energy per particle (from LJ interactions)</li>
+      <li><strong>Total E/N:</strong> Should be approximately constant in NVE ensemble</li>
+      <li><strong>T* inst:</strong> Temperature calculated from particle speeds — watch it fluctuate</li>
+      <li><strong>Pressure P*:</strong> Calculated via the virial theorem from forces</li>
+      <li><strong>Energy Drift bar:</strong> Green = stable simulation; red = numerical instability</li>
+      <li><strong>Three charts:</strong> Energy, Temperature, Pressure histories over time</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: CORE PHYSICS ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-orange">3</div>
+    <div>
+      <div class="section-title">What the Simulation is Doing (10 min)</div>
+      <div class="section-sub">The three algorithms running every frame</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Algorithm 1 — Lennard-Jones Force Calculation</div>
+    <div class="eq">
+      U(r) = 4ε [ (σ/r)¹² − (σ/r)⁶ ]<br>
+      F = −dU/dr = 48ε/r² [ (σ/r)¹² − ½(σ/r)⁶ ]
+    </div>
+    <p>Every frame, the computer calculates forces between <em>every pair</em> of atoms within the cutoff radius (2.5σ). The <strong>(σ/r)¹²</strong> term pushes atoms apart when too close (Pauli repulsion). The <strong>−(σ/r)⁶</strong> term pulls them together at moderate distance (London dispersion / van der Waals attraction).</p>
+    <div class="highlight">
+      🎯 <strong>Ask students:</strong> "At what distance do you think the net force is zero?" → r = 2^(1/6)σ ≈ 1.12σ (the equilibrium distance, bottom of the LJ well)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Algorithm 2 — Velocity Verlet Integration</div>
+    <div class="eq">
+      Step 1:  v(t + ½dt) = v(t) + ½·a(t)·dt<br>
+      Step 2:  r(t + dt)  = r(t) + v(t + ½dt)·dt<br>
+      Step 3:  a(t + dt)  = F(r + dt) / m  [recompute forces]<br>
+      Step 4:  v(t + dt)  = v(t + ½dt) + ½·a(t+dt)·dt
+    </div>
+    <p>Newton's second law (F = ma) is solved numerically at each tiny time step (dt = 0.005τ ≈ 10 femtoseconds for Argon). This is a <strong>symplectic integrator</strong> — it conserves the total energy extremely well over long simulations.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Algorithm 3 — Periodic Boundary Conditions</div>
+    <p>The simulation box has <strong>no walls</strong>. When an atom crosses the right edge, it reappears on the left. This eliminates surface effects and mimics a bulk liquid. The <strong>Minimum Image Convention</strong> ensures each atom only interacts with the nearest image of every other atom:</p>
+    <div class="eq">
+      dx_image = dx − L · round(dx / L)
+    </div>
+    <div class="highlight orange">
+      ⚠️ <strong>Common student question:</strong> "Doesn't wrapping make the physics wrong?" No — for a box large enough (L >> 2.5σ), the periodic images are too far away to interact. The physics is identical to a much larger bulk system.
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 4: PHASE DEMONSTRATIONS ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-purple">4</div>
+    <div>
+      <div class="section-title">Four Phase Demonstrations (15 min)</div>
+      <div class="section-sub">Use the Phase Preset buttons — click one, wait 5 seconds, discuss what changed</div>
+    </div>
+  </div>
+
+  <div class="phase-grid">
+    <div class="phase-card ph-liquid">
+      <div class="ph-name">💧 LIQUID (Start Here)</div>
+      <div class="ph-params">T* = 1.0 · ρ* = 0.70 · Thermostat: Off</div>
+      <div class="ph-desc">
+        Atoms cluster loosely, slide past each other, occasionally exchange partners.
+        KE and PE fluctuate but Total E stays nearly constant.
+        This is what liquid Argon at ~120 K looks like at the atomic scale.
+      </div>
+    </div>
+    <div class="phase-card ph-gas">
+      <div class="ph-name">☁ GAS (Increase T*)</div>
+      <div class="ph-params">T* = 2.5 · ρ* = 0.20 · Thermostat: 30</div>
+      <div class="ph-desc">
+        Atoms move fast and independently. Few clusters. 
+        PE ≈ 0 (atoms rarely interact). KE is high.
+        Notice: particles cross the box freely — no cohesion.
+        Pressure rises because momentum transfer to walls is frequent.
+      </div>
+    </div>
+    <div class="phase-card ph-solid">
+      <div class="ph-name">❄ SOLID (Low T*)</div>
+      <div class="ph-params">T* = 0.4 · ρ* = 0.90 · Thermostat: 20</div>
+      <div class="ph-desc">
+        Atoms vibrate about fixed lattice positions.
+        PE is very negative (deep in the LJ well).
+        Notice: atoms oscillate but don't travel far.
+        The lattice structure is visible — atoms form a regular array.
+      </div>
+    </div>
+    <div class="phase-card ph-scrit">
+      <div class="ph-name">🔥 SUPERCRITICAL</div>
+      <div class="ph-params">T* = 1.5 · ρ* = 0.40 · Thermostat: 50</div>
+      <div class="ph-desc">
+        Above the critical point — no distinct liquid/gas phases.
+        Density fluctuations appear and disappear randomly.
+        PE and KE are comparable. Atoms form transient clusters.
+        This is the most complex, interesting state to observe.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title">What to Watch and Say During Each Transition</div>
+    <ul>
+      <li><strong>Gas → Liquid:</strong> "Notice how the atoms slow down and start sticking together — the PE becomes more negative as they fall into the LJ potential well."</li>
+      <li><strong>Liquid → Solid:</strong> "Watch the motion become oscillatory rather than diffusive. The atoms can no longer escape their neighbours."</li>
+      <li><strong>Any → Supercritical:</strong> "Now there's no sharp boundary between gas and liquid behaviour — density fluctuations tell us we're above the critical point."</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ SECTION 5: PARAMETER EXPERIMENTS ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-teal">5</div>
+    <div>
+      <div class="section-title">Live Parameter Experiments (10 min)</div>
+      <div class="section-sub">Change one variable at a time — ask students to predict then observe</div>
+    </div>
+  </div>
+
+  <table class="param-table">
+    <tr>
+      <th>Action</th>
+      <th>Expected Change</th>
+      <th>Physics Explanation</th>
+    </tr>
+    <tr>
+      <td>T* slider<br>0.5 → 2.0</td>
+      <td>KE increases<br>Atoms move faster<br>Colours shift red</td>
+      <td>Equipartition theorem: KE = N·kT. Faster atoms = higher colour temperature on the speed colour map</td>
+    </tr>
+    <tr>
+      <td>ρ* slider<br>0.3 → 0.9</td>
+      <td>Box shrinks<br>Pressure rises sharply<br>PE drops (more negative)</td>
+      <td>Higher density = more pair interactions within cutoff. Excluded volume effect increases pressure dramatically</td>
+    </tr>
+    <tr>
+      <td>Thermostat<br>Off → 20 steps</td>
+      <td>T* chart smooths out<br>Fluctuations decrease</td>
+      <td>Velocity rescaling forces T_inst → T_target every 20 steps. This is the NVT (canonical) ensemble vs NVE (microcanonical)</td>
+    </tr>
+    <tr>
+      <td>N: 25 → 196</td>
+      <td>More particles<br>Simulation slows<br>Properties more stable</td>
+      <td>Statistical noise ∝ 1/√N. Larger N = better ensemble average but O(N²) force calculation cost</td>
+    </tr>
+    <tr>
+      <td>Steps/Frame<br>1 → 15</td>
+      <td>Animation faster</td>
+      <td>More MD steps per screen refresh. Physics unchanged — just visual speed of the display</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ══ SECTION 6: READING THE CHARTS ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-blue">6</div>
+    <div>
+      <div class="section-title">Reading the Live Charts (5 min)</div>
+      <div class="section-sub">What good data looks like vs. bad data</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Energy Chart — KE (cyan) · PE (orange) · Total E (green)</div>
+    <ul>
+      <li><strong>Good simulation:</strong> Total E (green) is a nearly flat horizontal line</li>
+      <li><strong>KE and PE oscillate</strong> in anti-phase — when KE rises, PE falls (energy conversion)</li>
+      <li><strong>Early spike:</strong> The first ~50 steps often show a spike as the initial lattice relaxes — this is normal</li>
+      <li><strong>Rising Total E:</strong> Indicates too large a time step or particles overlapping — click Reset</li>
+    </ul>
+    <div class="highlight">
+      🎯 <strong>Energy conservation</strong> is the most important validation. The green line staying flat proves the Velocity Verlet integrator is working correctly.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Temperature Chart — T* inst (purple) · Target (dashed)</div>
+    <ul>
+      <li><strong>NVE mode (thermostat off):</strong> T* fluctuates around the initial value — this is physical, not an error</li>
+      <li><strong>NVT mode (thermostat on):</strong> T* stays close to the dashed target line</li>
+      <li><strong>Size of fluctuations:</strong> ∝ 1/√N. With N=25 expect large swings; with N=196 expect small ones</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Pressure Chart — P* over time</div>
+    <ul>
+      <li><strong>Liquid state (T*=1.0, ρ*=0.70):</strong> P* should stabilise near ~0.36 (matches literature)</li>
+      <li><strong>Gas state:</strong> P* is low and fluctuates more</li>
+      <li><strong>Solid state:</strong> P* can be high due to tight packing stress</li>
+      <li>This data is what Activity 1 (Grazioli 2023) uses to fit the <strong>van der Waals equation of state</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Validation Table (bottom right)</div>
+    <p>After ~100 steps the table shows % error vs. published LJ fluid data. For liquid state the targets are:</p>
+    <ul>
+      <li><strong>T*:</strong> Should match target ± 5% in NVE, ± 1% with thermostat</li>
+      <li><strong>P*:</strong> Expected ~0.36 at T*=1.0, ρ*=0.70 (from Verlet 1967 simulations)</li>
+      <li><strong>PE/N:</strong> Expected ~−3.5 ε at liquid state conditions</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: Q&A ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-green">7</div>
+    <div>
+      <div class="section-title">Anticipated Student Questions</div>
+      <div class="section-sub">Prepare these answers before presenting</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa">
+      <div class="q">Why does the simulation use "reduced units" — what is T* = 1.0 in real temperature?</div>
+      <div class="a">In LJ reduced units, T* = kT/ε. For Argon, ε = 1.67×10⁻²¹ J (0.0104 eV), so T* = 1.0 corresponds to T = ε/k = 120 K. T* = 0.4 ≈ 48 K (solid Argon), T* = 2.5 ≈ 300 K (above boiling point). Reduced units let the same code describe any LJ fluid just by changing ε and σ.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Are these really Argon atoms? The circles look too big.</div>
+      <div class="a">They are displayed much larger than reality for visibility. The actual σ = 3.40 Å, while the simulation box L is typically ~12σ ≈ 4 nm. We scale the particles up so you can see them — the physics is exact regardless of display size.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Why does the solid look like a grid? Is that artificial from the initial conditions?</div>
+      <div class="a">The initial placement is a square lattice (artificial), but after a few hundred steps the system reaches its natural equilibrium structure. For T*=0.4, ρ*=0.90, the LJ potential minimum energy state is indeed a crystalline lattice. The simulation finds this structure on its own.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Energy is supposed to be conserved but the chart line isn't perfectly flat — why?</div>
+      <div class="a">Two reasons: (1) finite time step dt = 0.005τ introduces a small integration error — with a smaller dt the line would be flatter; (2) the displayed line fluctuates due to rounding in the graph. The Energy Drift % indicator shows the actual drift — values under 1% are excellent for a classroom simulation.</div>
+    </div>
+    <div class="qa">
+      <div class="q">How does this connect to real computational chemistry research?</div>
+      <div class="a">This is exactly the same algorithm used in LAMMPS, GROMACS, and NAMD — professional MD packages. Those codes add: 3D, more complex forcefields (for proteins/drugs), barostats for pressure control, and run on GPU clusters for millions of atoms. The fundamental physics and algorithms are identical to what you see here.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 8: TIMELINE ══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="step-num sn-orange">8</div>
+    <div>
+      <div class="section-title">Suggested 30-Minute Presentation Timeline</div>
+      <div class="section-sub">For a typical 1-hour lecture with 30 min dedicated to simulation demo</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">0:00 – 2:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Open simulation, show it running in Liquid state</div>
+        <div class="tl-note">Say: "This is Argon at ~120 K. Every dot is one atom. The colours show speed."</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">2:00 – 7:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Walk through the interface panels (Section 2 above)</div>
+        <div class="tl-note">Don't change anything yet. Let the simulation run and point to live data.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">7:00 – 12:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Explain the 3 algorithms: LJ potential, Velocity Verlet, PBC</div>
+        <div class="tl-note">Use the equations on the left panel. Ask "what happens if r is very small?"</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12:00 – 20:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Click through all 4 phase presets. Wait 5 seconds between each.</div>
+        <div class="tl-note">Ask students to predict what will change before you click. Discuss what they observe.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">20:00 – 27:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Live parameter experiments: vary T*, then ρ*, then turn thermostat on/off</div>
+        <div class="tl-note">Focus student attention on the charts during each change.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">27:00 – 30:00</div>
+      <div class="tl-content">
+        <div class="tl-action">Q&A and connection to van der Waals EOS (Activity 1 from Grazioli 2023)</div>
+        <div class="tl-note">Mention that P* vs V* data from this simulation can be used to fit vdW constants a and b.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Liquid Argon MD Simulation · IIT Jodhpur · Department of Chemical Engineering<br>
+  Based on: Grazioli, Ingwerson, Santiago Jr., Regan, Cho · J. Chem. Educ. 2023, 100(3), 1155–1163<br>
+  DOI: 10.1021/acs.jchemed.2c00838 · Open-source Python/Jupyter materials available on GitHub
+</footer>
+
+</div>
+</body>
+</html>
